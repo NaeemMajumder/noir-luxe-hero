@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luxury Fashion</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+
+  <style>
+
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#0a0a0a;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* =========================
+        TOP ANNOUNCEMENT BAR
+    ========================== */
+
+    .top-bar{
+      width:100%;
+      background:#111;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      text-align:center;
+      padding:12px 20px;
+      font-size:13px;
+      letter-spacing:1px;
+      color:#d4af37;
+      font-weight:500;
+    }
+
+    /* =========================
+            NAVBAR
+    ========================== */
+
+    .navbar{
+      width:100%;
+      position:absolute;
+      top:45px;
+      left:0;
+      z-index:100;
+      padding:28px 7%;
+    }
+
+    .nav-wrapper{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      font-family:'Cormorant Garamond', serif;
+      font-size:38px;
+      font-weight:700;
+      letter-spacing:2px;
+      color:#fff;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:45px;
+    }
+
+    .nav-links a{
+      font-size:14px;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      color:#f5f5f5;
+      position:relative;
+      transition:0.3s ease;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:1px;
+      background:#d4af37;
+      left:0;
+      bottom:-8px;
+      transition:0.4s ease;
+    }
+
+    .nav-links a:hover{
+      color:#d4af37;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-icons{
+      display:flex;
+      align-items:center;
+      gap:22px;
+    }
+
+    .nav-icons i{
+      font-size:22px;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .nav-icons i:hover{
+      color:#d4af37;
+      transform:translateY(-2px);
+    }
+
+    .cart{
+      position:relative;
+    }
+
+    .cart-badge{
+      position:absolute;
+      top:-8px;
+      right:-10px;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      background:#d4af37;
+      color:#000;
+      font-size:11px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+    }
+
+    /* =========================
+            HERO SECTION
+    ========================== */
+
+    .hero{
+      width:100%;
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1600&auto=format&fit=crop')
+      center center/cover no-repeat;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 20px;
+      position:relative;
+    }
+
+    .hero-content{
+      max-width:900px;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero h1{
+      font-family:'Cormorant Garamond', serif;
+      font-size:92px;
+      line-height:1.1;
+      font-weight:700;
+      margin-bottom:24px;
+      letter-spacing:1px;
+      color:#fff;
+    }
+
+    .hero p{
+      font-size:18px;
+      color:rgba(255,255,255,0.75);
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:42px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 38px;
+      border-radius:50px;
+      font-size:14px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-weight:600;
+      transition:0.4s ease;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:#d4af37;
+      color:#000;
+      border:1px solid #d4af37;
+    }
+
+    .btn-primary:hover{
+      background:transparent;
+      color:#fff;
+      transform:translateY(-4px);
+      box-shadow:0 15px 35px rgba(212,175,55,0.25);
+    }
+
+    .btn-outline{
+      border:1px solid rgba(255,255,255,0.3);
+      color:#fff;
+      backdrop-filter:blur(10px);
+    }
+
+    .btn-outline:hover{
+      border-color:#d4af37;
+      background:#d4af37;
+      color:#000;
+      transform:translateY(-4px);
+      box-shadow:0 15px 35px rgba(212,175,55,0.25);
+    }
+
+    /* =========================
+            ANIMATION
+    ========================== */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* =========================
+          RESPONSIVE
+    ========================== */
+
+    @media(max-width:992px){
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:64px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      .navbar{
+        top:52px;
+      }
+
+      .hero h1{
+        font-size:48px;
+      }
+
+      .hero p{
+        font-size:15px;
+      }
+
+      .logo{
+        font-size:30px;
+      }
+
+      .btn{
+        width:100%;
+        max-width:300px;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+        align-items:center;
+      }
+    }
+
+
+  </style>
+
+</head>
+
+<body>
+
+ <!-- TOP BAR -->
+  <div class="top-bar">
+    Free Nationwide Shipping on Orders Over ৳5,000
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <div class="nav-wrapper">
+
+      <div class="logo">
+        NOIR LUXE
+      </div>
+
+      <div class="nav-links">
+        <a href="#">New Arrivals</a>
+        <a href="#">Collections</a>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">About</a>
+      </div>
+
+      <div class="nav-icons">
+        <i class="ri-search-line"></i>
+        <i class="ri-user-3-line"></i>
+
+        <div class="cart">
+          <i class="ri-shopping-bag-3-line"></i>
+          <div class="cart-badge">2</div>
+        </div>
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>
+        Experience True Luxury
+      </h1>
+
+      <p>
+        Explore our exclusive premium collection tailored for those who appreciate timeless elegance, refined craftsmanship, and modern sophistication.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#" class="btn btn-primary">
+          Shop The Collection
+        </a>
+
+        <a href="#" class="btn btn-outline">
+          Explore Now
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+</body>
+</html>
